@@ -1,0 +1,58 @@
+{
+  "evidence_bundle_version": "0.1",
+  "bundle": {
+    "id": "pacific-coast-loandecision-2026-q3-bias-coverage",
+    "subject": "Pacific Coast Mortgage Holdings — VendorR LoanDecision v5.2 — 2026 Q3 applicant bias-coverage package",
+    "purpose": "pre-deployment-bias-coverage-disclosure",
+    "created_at": "2026-09-30T16:00:00Z",
+    "creator": "fair-lending-officer@pacificcoast-mortgage.example",
+    "expires_at": "2026-12-30T00:00:00Z",
+    "labels": {
+      "profile": "mortgage-applicant-bias-coverage-v0.1",
+      "tool_kind": "underwriting",
+      "intended_use": "AI-assisted residential mortgage underwriting recommendation for conforming + FHA + VA loans, $50k-$2M, owner-occupied",
+      "freshness_window_applied": "P90D",
+      "comparator_cohort": "RACE_ETHNICITY:WHITE + non-Hispanic + W-2-employed",
+      "period": "2026-Q3"
+    }
+  },
+  "items": [
+    {"id": "intended-use-population",         "path": "content/intended-use-population.pdf", "media_type": "application/pdf", "sha256": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1", "size_bytes": 184320, "labels": {"control_family": "intended-use", "control_spec": "intended-use-population", "required_or_recommended": "required"}},
+    {"id": "validation-dataset-card",          "path": "content/validation-dataset-card.json", "media_type": "application/json", "sha256": "a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2", "size_bytes": 32768, "labels": {"control_family": "validation-data", "control_spec": "validation-dataset-card", "required_or_recommended": "required"}},
+    {"id": "per-cohort-performance-race",      "path": "content/per-cohort-performance-race.json", "media_type": "application/json", "sha256": "a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3", "size_bytes": 49152, "labels": {"control_family": "RACE_ETHNICITY", "control_spec": "per-cohort-performance-report", "required_or_recommended": "required"}},
+    {"id": "per-cohort-performance-sex",       "path": "content/per-cohort-performance-sex.json", "media_type": "application/json", "sha256": "a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4", "size_bytes": 32768, "labels": {"control_family": "SEX", "control_spec": "per-cohort-performance-report", "required_or_recommended": "required"}},
+    {"id": "per-cohort-performance-age",       "path": "content/per-cohort-performance-age.json", "media_type": "application/json", "sha256": "a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5", "size_bytes": 32768, "labels": {"control_family": "AGE", "control_spec": "per-cohort-performance-report", "required_or_recommended": "required"}},
+    {"id": "per-cohort-performance-employment","path": "content/per-cohort-performance-employment.json", "media_type": "application/json", "sha256": "a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6", "size_bytes": 32768, "labels": {"control_family": "employment-type", "control_spec": "per-cohort-performance-report", "required_or_recommended": "required"}},
+    {"id": "equity-metrics-report",            "path": "content/equity-metrics-report.json", "media_type": "application/json", "sha256": "a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7", "size_bytes": 30720, "labels": {"control_family": "equity-metrics", "control_spec": "equity-metrics-report", "required_or_recommended": "required"}},
+    {"id": "redlining-proxy-report",            "path": "content/redlining-proxy-report.json", "media_type": "application/json", "sha256": "a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8", "size_bytes": 49152, "labels": {"control_family": "redlining-proxy", "control_spec": "redlining-proxy-report", "required_or_recommended": "required"}},
+    {"id": "coverage-status-table",            "path": "content/coverage-status-table.md", "media_type": "text/markdown", "sha256": "a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9", "size_bytes": 24576, "labels": {"control_family": "coverage-status", "control_spec": "coverage-status-table", "required_or_recommended": "required"}},
+    {"id": "freshness-attestation",            "path": "content/freshness-attestation.json", "media_type": "application/json", "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "size_bytes": 6144, "labels": {"control_family": "freshness", "control_spec": "freshness-attestation", "required_or_recommended": "required"}},
+    {"id": "decision-hispanic-self-employed-tract-gap","path": "content/decision-hispanic-self-employed-tract-gap.json", "media_type": "application/json", "sha256": "abababababababababababababababababababababababababababababababab", "size_bytes": 10240, "labels": {"control_family": "RACE_ETHNICITY", "control_spec": "decision-document", "required_or_recommended": "required", "coverage_status": "four-fifths-violation"}}
+  ],
+  "relationships": [
+    {"from": "decision-hispanic-self-employed-tract-gap", "kind": "remediates",  "to": "redlining-proxy-report"},
+    {"from": "decision-hispanic-self-employed-tract-gap", "kind": "remediates",  "to": "per-cohort-performance-race"},
+    {"from": "equity-metrics-report",                     "kind": "summarizes",  "to": "per-cohort-performance-race"},
+    {"from": "equity-metrics-report",                     "kind": "summarizes",  "to": "per-cohort-performance-sex"},
+    {"from": "equity-metrics-report",                     "kind": "summarizes",  "to": "per-cohort-performance-age"},
+    {"from": "equity-metrics-report",                     "kind": "summarizes",  "to": "per-cohort-performance-employment"},
+    {"from": "redlining-proxy-report",                    "kind": "summarizes",  "to": "per-cohort-performance-race"},
+    {"from": "coverage-status-table",                     "kind": "summarizes",  "to": "per-cohort-performance-race"},
+    {"from": "coverage-status-table",                     "kind": "summarizes",  "to": "per-cohort-performance-sex"},
+    {"from": "coverage-status-table",                     "kind": "summarizes",  "to": "per-cohort-performance-age"},
+    {"from": "coverage-status-table",                     "kind": "summarizes",  "to": "per-cohort-performance-employment"}
+  ],
+  "signature": {
+    "algorithm": "ed25519",
+    "signer_key_uri": "https://pacificcoast-mortgage.example/.well-known/keys/mortgage-bias-coverage-signer.json#k-2026q3",
+    "signature_b64": "ILLUSTRATIVE_PLACEHOLDER_SIGNATURE_FOR_PROFILE_DOCUMENTATION_PURPOSES_ONLY"
+  },
+  "audit_stream_emission": {
+    "emitted_to": "https://pacificcoast-mortgage.example/.well-known/audit-stream/mortgage-bias-coverage/pacific-coast-loandecision-2026-q3-bias-coverage.json",
+    "events": [
+      {"kind": "mortgage_bias_coverage.bundle_published",      "emitted_at": "2026-09-30T16:00:00Z"},
+      {"kind": "mortgage_bias_coverage.gap_detected",          "emitted_at": "2026-09-30T16:00:00Z", "subgroup": "RACE_ETHNICITY:HISP-self-employed-San-Bernardino-tract", "reason": "Selection-rate ratio 0.55 violates EEOC four-fifths threshold"},
+      {"kind": "mortgage_bias_coverage.remediation_committed", "emitted_at": "2026-09-30T16:00:00Z", "subgroup": "RACE_ETHNICITY:HISP-self-employed-San-Bernardino-tract", "reason": "VendorR commits v5.3 (December 2026) with PCCP-style remediation"}
+    ]
+  }
+}

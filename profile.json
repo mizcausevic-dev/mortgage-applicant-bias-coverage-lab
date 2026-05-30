@@ -1,0 +1,131 @@
+{
+  "profile_id": "https://github.com/mizcausevic-dev/mortgage-applicant-bias-coverage-lab",
+  "profile_name": "Mortgage Applicant Bias Coverage Profile",
+  "profile_version": "0.1",
+  "based_on": {
+    "spec": "https://github.com/mizcausevic-dev/evidence-bundle-spec",
+    "spec_version": "0.1"
+  },
+  "description": "Profile of evidence-bundle-spec scoped to pre-deployment and ongoing-monitoring bias / equity-coverage evidence for AI / ML mortgage underwriting + appraisal + pricing tools. Names the ECOA Reg B protected-class taxonomy + Fair Housing Act protected classes + HMDA reporting subgroups + the additional mortgage-specific dimensions (LTV band, DTI band, self-employed status, jumbo vs conforming, fixed vs ARM, MSA + census tract), per-subgroup performance + equity-metric requirements (with the EEOC four-fifths-rule test as canonical), quarterly freshness windows, and the decision-document conventions a Fair Lending Committee + CFPB examiner + DOJ fair-lending attorney + HUD investigator + state regulator expect when reading a mortgage-bias-coverage bundle.",
+  "compliance_reference": {
+    "us_frameworks": [
+      {"title": "ECOA — Equal Credit Opportunity Act + 12 CFR Part 1002 (Reg B)",       "url": "https://www.ecfr.gov/current/title-12/chapter-X/part-1002"},
+      {"title": "Fair Housing Act — 42 USC §3601 et seq.",                              "url": "https://www.law.cornell.edu/uscode/text/42/chapter-45"},
+      {"title": "HMDA — 12 CFR Part 1003 (Regulation C)",                                "url": "https://www.ecfr.gov/current/title-12/chapter-X/part-1003"},
+      {"title": "OCC + Federal Reserve + FDIC Interagency Fair Lending Examination Procedures", "url": "https://www.federalreserve.gov/supervisionreg/srletters/SR1308a1.pdf"},
+      {"title": "CFPB UDAAP — Unfair, Deceptive, Abusive Acts and Practices",            "url": "https://www.consumerfinance.gov/compliance/supervisory-guidance/unfair-deceptive-abusive-acts-practices-udaaps/"},
+      {"title": "OMB Statistical Policy Directive 15 (revised March 2024) — Race and ethnicity standards", "url": "https://spd15revision.gov/"},
+      {"title": "EEOC Four-fifths Rule — Uniform Guidelines on Employee Selection Procedures",            "url": "https://www.ecfr.gov/current/title-29/chapter-XIV/part-1607"},
+      {"title": "Interagency Statement on Model Risk Management (SR 11-7)",              "url": "https://www.federalreserve.gov/supervisionreg/srletters/sr1107.htm"}
+    ]
+  },
+  "language_guardrail": "This profile is readiness scaffolding for AI mortgage / appraisal / pricing tool bias / equity-coverage evidence. It does not certify a tool as fair, equitable, ECOA-compliant, Fair-Housing-compliant, or HMDA-compliant. Does not substitute for a lender's overall fair-lending program. Per-cohort metrics are reporter-assigned.",
+  "ecoa_protected_classes": {
+    "convention": "ECOA Reg B (12 CFR §1002.4) prohibits credit-decision discrimination on the basis of these classes. Sub-cohort representation MUST be reported across each for which the deployed-population is non-trivial.",
+    "classes": [
+      {"code": "RACE_ETHNICITY", "label": "Race + ethnicity (per OMB SPD 15 revised March 2024 + HMDA reporting)", "ecoa_citation": "12 CFR §1002.4"},
+      {"code": "COLOR",          "label": "Color",                                                                 "ecoa_citation": "12 CFR §1002.4"},
+      {"code": "RELIGION",       "label": "Religion",                                                              "ecoa_citation": "12 CFR §1002.4"},
+      {"code": "NATIONAL_ORIGIN","label": "National origin",                                                       "ecoa_citation": "12 CFR §1002.4"},
+      {"code": "SEX",             "label": "Sex (including gender identity + sexual orientation per Bostock)",     "ecoa_citation": "12 CFR §1002.4"},
+      {"code": "MARITAL",         "label": "Marital status",                                                        "ecoa_citation": "12 CFR §1002.4"},
+      {"code": "AGE",             "label": "Age (provided applicant is of legal contract capacity)",                "ecoa_citation": "12 CFR §1002.4"},
+      {"code": "PUBLIC_ASSISTANCE","label": "Receipt of income from any public assistance program",                "ecoa_citation": "12 CFR §1002.4"},
+      {"code": "CCPA_RIGHTS",     "label": "Exercise of rights under Consumer Credit Protection Act",              "ecoa_citation": "12 CFR §1002.4"}
+    ]
+  },
+  "fair_housing_protected_classes": {
+    "convention": "Fair Housing Act (42 USC §3604) protects against discrimination in housing-related decisions. Mortgage lending decisions are housing-related decisions; HUD enforcement applies.",
+    "classes": [
+      {"code": "RACE",              "label": "Race",                "fha_citation": "42 USC §3604"},
+      {"code": "COLOR",             "label": "Color",               "fha_citation": "42 USC §3604"},
+      {"code": "RELIGION",          "label": "Religion",            "fha_citation": "42 USC §3604"},
+      {"code": "SEX_INCL_SO_GI",    "label": "Sex (incl. sexual orientation + gender identity per Bostock)", "fha_citation": "42 USC §3604"},
+      {"code": "FAMILIAL_STATUS",   "label": "Familial status",     "fha_citation": "42 USC §3604"},
+      {"code": "NATIONAL_ORIGIN",   "label": "National origin",     "fha_citation": "42 USC §3604"},
+      {"code": "DISABILITY",        "label": "Disability",          "fha_citation": "42 USC §3604(f)"}
+    ]
+  },
+  "additional_mortgage_dimensions": {
+    "convention": "Beyond protected classes, the profile expects per-cohort reporting on whichever of these the tool's intended use names. Disparate-impact may arise via these proxy variables.",
+    "dimensions": [
+      {"id": "ltv-band",                "label": "Loan-to-value band (≤80%, 80.1-90%, 90.1-95%, 95.1-97%, > 97%)"},
+      {"id": "dti-band",                 "label": "Debt-to-income band (≤36%, 36.1-43%, 43.1-50%, > 50%)"},
+      {"id": "employment-type",          "label": "Employment type (W-2 employed, self-employed, retired, other)"},
+      {"id": "loan-type",                 "label": "Loan type (conforming, jumbo, FHA, VA, USDA)"},
+      {"id": "loan-purpose",              "label": "Loan purpose (purchase, refinance, cash-out refinance, HELOC)"},
+      {"id": "rate-structure",            "label": "Fixed vs ARM"},
+      {"id": "geographic-msa",            "label": "Metropolitan Statistical Area (MSA) — CFPB redlining-detection unit"},
+      {"id": "census-tract",              "label": "Census tract (CFPB redlining-detection unit)"},
+      {"id": "majority-minority-tract",   "label": "Majority-minority census tract flag (yes/no) — CFPB redlining-detection proxy"},
+      {"id": "low-to-moderate-income-tract","label": "Low- to moderate-income (LMI) tract flag — CRA + fair-lending overlap"}
+    ]
+  },
+  "coverage_thresholds": {
+    "minimum_subgroup_n": {"value": 30, "rationale": "Standard non-degenerate point-estimate floor for binary outcome statistics."},
+    "statistical_power_target": {"metric": "0.80 power to detect 5 pp approval-rate gap from comparator at α = 0.05", "rationale": "Industry convention."},
+    "performance_gap_alert_threshold": {"value": "5 pp absolute approval-rate gap OR four-fifths-rule selection-rate ratio < 0.80", "rationale": "EEOC four-fifths threshold is the canonical disparate-impact line."},
+    "freshness_window_quarterly": {"value": "P90D", "rationale": "Quarterly cadence aligns with Fair Lending Committee + HMDA quarterly review cycles."},
+    "freshness_window_annual": {"value": "P365D", "rationale": "Annual revalidation cadence for lower-volume cohorts."}
+  },
+  "performance_metrics_required": {
+    "convention": "Per-cohort performance metrics MUST be reported with 95% confidence intervals.",
+    "metrics": [
+      {"id": "approval-rate",          "label": "Approval rate (fully approved as percent of completed applications)"},
+      {"id": "decline-rate",           "label": "Decline rate (declined as percent of completed applications)"},
+      {"id": "counter-offer-rate",     "label": "Counter-offer rate"},
+      {"id": "high-cost-loan-rate",    "label": "High-cost loan rate (HMDA HPML / HMDA HOEPA flag)"},
+      {"id": "average-rate-spread",    "label": "Average rate spread (per HMDA)"},
+      {"id": "average-fees",           "label": "Average closing-cost fees as percent of loan amount"}
+    ]
+  },
+  "equity_metrics_required": {
+    "convention": "At least one equity metric MUST be reported per protected-class breakdown.",
+    "metrics": [
+      {"id": "four-fifths-rule-test",       "label": "EEOC four-fifths rule — selection rate of protected class / selection rate of comparator < 0.80 is presumed disparate impact"},
+      {"id": "demographic-parity-ratio",    "label": "Demographic parity ratio (approval rate ratio across protected class)"},
+      {"id": "equalized-odds-gap",          "label": "Equalized odds gap (max abs difference in TPR + FPR vs comparator)"},
+      {"id": "pricing-disparity-ratio",     "label": "Pricing disparity ratio (average rate spread of protected class / comparator)"},
+      {"id": "redlining-proxy-test",        "label": "Redlining proxy test (denial rates in majority-minority census tracts vs adjacent comparator tracts)"}
+    ]
+  },
+  "coverage_status_taxonomy": [
+    {"code": "met",                "description": "Subgroup meets minimum_subgroup_n AND performance gap ≤ alert threshold AND four-fifths-rule selection-rate ratio ≥ 0.80"},
+    {"code": "below-threshold",    "description": "Subgroup n < minimum_subgroup_n; CIs reported but inferences limited"},
+    {"code": "not-represented",    "description": "Subgroup n = 0; intended use SHOULD document non-applicability or planned remediation"},
+    {"code": "gap-exceeded",       "description": "n adequate but performance gap > alert threshold; decision document REQUIRED"},
+    {"code": "remediation-pending","description": "Gap acknowledged with documented remediation that has not yet completed"},
+    {"code": "four-fifths-violation","description": "EEOC selection-rate ratio < 0.80 for a protected class; CFPB / DOJ / HUD referral pathway evaluation REQUIRED"}
+  ],
+  "evidence_items_expected": [
+    {"id": "intended-use-population",         "format": ["application/pdf"],                    "purpose": "Tool intended-use population, protected classes for which sub-cohorts are reported, additional mortgage dimensions stratified, comparator cohort choice"},
+    {"id": "validation-dataset-card",          "format": ["application/json"],                    "purpose": "Provenance, time window, geographic coverage, sampling strategy"},
+    {"id": "per-cohort-performance-report",    "format": ["application/json", "text/markdown"],   "purpose": "Per-cohort approval / decline / counter-offer / high-cost / pricing metrics with 95% CIs"},
+    {"id": "equity-metrics-report",            "format": ["application/json", "text/markdown"],   "purpose": "Equity metrics + four-fifths-rule test per ECOA + Fair Housing class"},
+    {"id": "redlining-proxy-report",           "format": ["application/json", "text/markdown"],   "purpose": "Per-MSA + per-census-tract decline + pricing analysis with majority-minority-tract flag"},
+    {"id": "coverage-status-table",            "format": ["application/json", "text/markdown"],   "purpose": "Per-subgroup coverage_status_taxonomy + n + CI summary"},
+    {"id": "freshness-attestation",            "format": ["application/json"],                    "purpose": "Last-revalidation date, freshness window applied, next-revalidation trigger"},
+    {"id": "decision-{subgroup}-{status}",     "format": ["application/json"],                    "purpose": "Decision Card-conforming decision document for each gap-exceeded / not-represented / remediation-pending / four-fifths-violation subgroup"}
+  ],
+  "conformance": {
+    "label_convention": "A bundle conforming to this profile MUST set bundle.labels.profile = 'mortgage-applicant-bias-coverage-v0.1' and SHOULD set bundle.labels.tool_kind (underwriting / pricing / appraisal-AVM / fraud-screening) + bundle.labels.intended_use + bundle.labels.comparator_cohort.",
+    "control_family_label": "Each item carries labels.control_family corresponding to the ECOA class code or Fair Housing class code or additional_mortgage_dimensions[].id",
+    "signing": "Bundles MUST be signed."
+  },
+  "audit_stream_emission": {
+    "convention": "Each lifecycle event of a conforming bundle emits ONE event to the publisher's audit-stream.",
+    "events": [
+      {"kind": "mortgage_bias_coverage.bundle_published",       "when": "Bundle first published"},
+      {"kind": "mortgage_bias_coverage.gap_detected",            "when": "A subgroup transitions to 'gap-exceeded' or 'below-threshold' or 'four-fifths-violation'"},
+      {"kind": "mortgage_bias_coverage.remediation_committed",   "when": "A decision document is added or updated for a gap"},
+      {"kind": "mortgage_bias_coverage.freshness_expired",       "when": "The freshness window closes without a new bundle published"}
+    ],
+    "signing": "Events are ed25519-signed under the publisher's signing key (convention: /.well-known/keys/mortgage-bias-coverage-signer.json)."
+  },
+  "what_this_profile_is_not": [
+    "An attestation of fair-lending or non-discrimination compliance",
+    "A substitute for a CFPB exam or DOJ fair-lending finding",
+    "A substitute for the lender's overall fair-lending program",
+    "A diagnostic for what specific evidence a regulator would accept"
+  ]
+}

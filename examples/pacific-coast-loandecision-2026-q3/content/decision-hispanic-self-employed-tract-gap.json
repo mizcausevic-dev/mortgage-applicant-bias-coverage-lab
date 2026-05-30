@@ -1,0 +1,46 @@
+{
+  "decision_card_version": "0.1",
+  "decision_id": "PACIFIC-COAST-DEC-2026-Q3-FOUR-FIFTHS-0017",
+  "issued_at": "2026-10-22T15:00:00Z",
+  "buyer": {
+    "name": "Pacific Coast Mortgage Holdings",
+    "url": "https://pacificcoast-mortgage.example/",
+    "lender_designation": "depository-institution",
+    "buyer_role": "fair-lending-committee-+-compliance-officer"
+  },
+  "subject": {
+    "device": "VendorR LoanDecision v5.2",
+    "intended_use": "AI-assisted residential mortgage underwriting recommendation for owner-occupied primary residences",
+    "covered_subgroup": {
+      "dimension": "RACE_ETHNICITY + employment-type + census-tract",
+      "values": ["RACE_ETHNICITY:HISP", "employment-type:self-employed", "geographic-msa:San-Bernardino-Riverside", "census-tract:14-tract-group"],
+      "label": "Self-employed Latino applicants in 14 San Bernardino County census tracts"
+    },
+    "documents_reviewed": [
+      {"name": "per-cohort-performance-race.json",       "sha256": "a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3"},
+      {"name": "per-cohort-performance-employment.json", "sha256": "a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6"},
+      {"name": "redlining-proxy-report.json",            "sha256": "a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8"}
+    ]
+  },
+  "decision": {
+    "status": "four-fifths-violation-with-remediation",
+    "rationale": "VendorR LoanDecision v5.2 produced an approval rate of 0.41 for self-employed Latino applicants in the affected 14 San Bernardino County census tracts (n=89), vs an approval rate of 0.74 for the comparator cohort (self-employed White applicants in adjacent census tracts, n=412). Selection-rate ratio is 0.55, well below the EEOC four-fifths threshold of 0.80. Decline rate is 38% vs 21%, a 17 pp absolute gap. Human-in-loop controls caught all consumer impact — 12 of the 38 AI-recommended-declines were underwriter-upgraded after fair-lending committee review. The underlying AI behavior is ECOA Reg B + Fair Housing Act + CFPB UDAAP implicating regardless of consumer outcome. Pacific Coast suspended VendorR LoanDecision v5.2 for the affected subgroup; VendorR committed PCCP-style remediation by v5.3 (December 2026); California DFPI state-reporting filed; federal CFPB / DOJ / HUD referral declined for now pending v5.3 validation.",
+    "conditions": [
+      {"id": "subgroup-suspension",        "type": "intended-use-restriction",     "description": "VendorR LoanDecision v5.2 suspended for self-employed Latino applicants in the 14 San Bernardino County census tracts. Affected applications route to human-only underwriting workflow.", "owner": "Pacific Coast Chief Underwriting Officer + Fair Lending Committee", "active_from": "2026-10-22T00:00:00Z", "review_at": "2026-12-30T00:00:00Z"},
+      {"id": "vendor-v5.3-validation",      "type": "vendor-commitment",             "description": "VendorR delivers v5.3 with documented four-fifths-rule compliance for the affected subgroup. Pacific Coast back-tests internally before re-enabling.", "owner": "VendorR Engineering + Pacific Coast Model Risk Officer", "active_from": "2026-10-22T00:00:00Z", "review_at": "2026-12-15T00:00:00Z"},
+      {"id": "weekly-monitoring-2026q4",    "type": "ongoing-governance",            "description": "Fair Lending Committee reviews VendorR per-subgroup metrics weekly through 2026 Q4, monthly through 2027 Q1.", "owner": "Pacific Coast Fair Lending Committee",                                                "active_from": "2026-10-22T00:00:00Z", "review_at": "2027-03-31T00:00:00Z"},
+      {"id": "ca-dfpi-state-reporting-filed","type": "state-regulator-notification",  "description": "California Department of Financial Protection and Innovation (DFPI) Fair Lending Examination notification filed 2026-11-15 per CA Code of Regulations Title 10 §90.0001 (within 90-day window).", "owner": "Pacific Coast Compliance Officer",                                                  "active_from": "2026-11-15T00:00:00Z", "review_at": "DFPI-response-pending"}
+    ]
+  },
+  "publishing": {
+    "decision_uri": "https://pacificcoast-mortgage.example/.well-known/decisions/PACIFIC-COAST-DEC-2026-Q3-FOUR-FIFTHS-0017.json",
+    "audit_stream_event_kind": "mortgage_bias_coverage.remediation_committed",
+    "signed_by_key_uri": "https://pacificcoast-mortgage.example/.well-known/keys/decision-signer.json#k-2026q3"
+  },
+  "history": [
+    {"state": "draft",                                  "at": "2026-10-19T14:00:00Z"},
+    {"state": "fair-lending-committee-review",          "at": "2026-10-20T16:00:00Z"},
+    {"state": "compliance-officer-approved",             "at": "2026-10-21T16:30:00Z"},
+    {"state": "four-fifths-violation-with-remediation",  "at": "2026-10-22T15:00:00Z"}
+  ]
+}
